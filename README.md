@@ -3,7 +3,7 @@
 > A fork of [Baileys](https://github.com/WhiskeySockets/Baileys) v7 — a TypeScript WebSocket client for WhatsApp Web. No browser, no Selenium; it speaks the binary Noise/protobuf protocol directly. CaramelBaileys adds **auth & session**, **performance**, and **messaging** helpers on top of the full Baileys API.
 
 - **Package:** `caramel-baileys` (npm public)
-- **Version:** `1.0.0`
+- **Version:** `1.0.1`
 - **License:** MIT (upstream Baileys attribution + `LICENSE` preserved)
 - **Module system:** ESM (`"type": "module"`); `main` `lib/index.js`, `types` `lib/index.d.ts`
 - **Runtime:** Node.js >= 20 (Node >= 22 recommended for CommonJS `require` of an ESM package)
@@ -86,7 +86,7 @@ No need to clone this repository. The published package ships **`lib/**` (built 
 		"start": "node index.js"
 	},
 	"dependencies": {
-		"caramel-baileys": "^1.0.0"
+		"caramel-baileys": "^1.0.1"
 	}
 }
 ```
@@ -274,7 +274,7 @@ Install only what you use, e.g. `npm i sharp`, `npm i link-preview-js`, `npm i a
 ```json
 {
 	"dependencies": {
-		"caramel-baileys": "^1.0.0",
+		"caramel-baileys": "^1.0.1",
 		"pino": "^9.6"
 	},
 	"optionalDependencies": {
@@ -308,7 +308,7 @@ yarn build && yarn lint && yarn test
 
 npm login                 # or NPM_TOKEN + .npmrc (gitignored): //registry.npmjs.org/:_authToken=${NPM_TOKEN}
 npm publish --dry-run
-npm version patch         # 1.0.0 -> 1.0.1 ; requires clean git tree
+npm version patch         # 1.0.1 -> 1.0.2 ; requires clean git tree
 npm publish --access public
 git push origin main --follow-tags
 ```
