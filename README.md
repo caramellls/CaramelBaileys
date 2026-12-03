@@ -51,6 +51,8 @@ Dokumentasi ini ditulis dalam **Bahasa Indonesia**. Semua contoh dalam **JavaScr
 
 ## 2. Instalasi
 
+**Paket npm public `caramel-baileys`** (sudah publish; tidak perlu clone sumber):
+
 ```bash
 # npm
 npm install caramel-baileys
@@ -62,12 +64,42 @@ yarn add caramel-baileys
 pnpm add caramel-baileys
 ```
 
-**Dari sumber (fork ini):**
+**Contoh `package.json` project kamu** (konsumen; **mode produksi** — **tidak ada file/path `test`**, `src/__tests__`, `jest`, `WAProto` sumber, `node_modules`; `caramel-baileys` sudah di-`npm install`; `caramel-baileys` ship `lib` + `WAProto`):
+
+```json
+{
+  "name": "my-bot",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "caramel-baileys": "^1.0.0"
+  }
+}
+```
+
+```js
+// index.js (ESM, karena "type":"module")
+import { makeWASocket, makeFastWASocket, useDatabaseAuthState, CaramelMessenger, MultiSessionManager } from 'caramel-baileys'
+
+// atau CJS (Node >= 22, "type":"commonjs"):
+// const { makeWASocket } = require('caramel-baileys')
+// atau: const { makeWASocket } = await import('caramel-baileys')
+```
+
+- **Jangan** tambahkan `jest`, `src/__tests__`, `testMatch '**/*.test.ts'`, `yarn test`, `test:e2e`, path `TestData`, `src`, `lib` sumber, `WAProto` sumber, `node_modules`, `baileys_auth_info`, `.env`, `NPM_TOKEN` di project produksi kamu. 
+- `scripts.test` / `test:e2e` di `package.json` **`caramel-baileys`** hanya untuk **development repo hulu** (`yarn test`, `yarn test:e2e`), **tidak** dijalankan otomatis oleh konsumen npm; `jest` `devDependency`, `tsconfig.build` exclude `src/__tests__`, `npm pack` tidak memuat `src/__tests__`. 
+
+**Dari sumber (fork ini, development):**
 
 ```bash
 corepack enable
 yarn install
 yarn build      # tsc -P tsconfig.build.json && tsc-esm-fix ...  -> lib/
+# development only: yarn lint && yarn test   (tidak dipakai proyek produksi konsumen)
 ```
 
 CaramelBaileys **ESM** (`"type": "module"`). Untuk proyek CJS, gunakan Node ≥ 22 (`require` ESM) atau `await import(...)`.
