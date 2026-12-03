@@ -1,7 +1,7 @@
 {
   "name": "caramel-baileys",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "CaramelBaileys - a fork of Baileys (WhatsApp Web WebSockets library) with auth/session, performance and messaging extras",
   "keywords": [
     "whatsapp",
